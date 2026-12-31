@@ -1,3 +1,5 @@
+const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
@@ -29,6 +31,15 @@ app.use('/api', farmRoutes); // /api/dashboard, /api/farm
 app.use('/api/crops', cropRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/market', marketRoutes);
+
+// In production (e.g. Render) the same server also serves the built React app.
+const clientDist = path.join(__dirname, '../../client/dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^(?!\/api\/).*/, (req, res) => {
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
 
 app.use(notFound);
 app.use(errorHandler);
