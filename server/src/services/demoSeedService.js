@@ -225,6 +225,15 @@ async function ensureOtherFarmers() {
         passwordHash: await bcrypt.hash(DEMO_PASSWORD, 12)
       });
     }
+    // Correct names on pre-existing demo accounts/listings too.
+    if (user.name !== farmer.name) {
+      user.name = farmer.name;
+      await user.save();
+    }
+    await Listing.updateMany(
+      { sellerPhone: farmer.phone },
+      { sellerName: farmer.name }
+    );
     const cropCount = await Crop.countDocuments({ ownerId: user._id });
     if (cropCount === 0) await seedFarmerData(user, farmer);
   }
