@@ -8,6 +8,8 @@ const mandiPriceSchema = new mongoose.Schema(
     market: { type: String, required: true, trim: true },
     district: { type: String, trim: true },
     state: { type: String, trim: true, default: 'Uttar Pradesh' },
+    variety: { type: String, trim: true },
+    grade: { type: String, trim: true },
     minPricePerQuintal: { type: Number, required: true, min: 0 },
     maxPricePerQuintal: { type: Number, required: true, min: 0 },
     modalPricePerQuintal: { type: Number, required: true, min: 0 },

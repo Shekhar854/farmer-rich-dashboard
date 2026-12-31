@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard';
 import Crops from './pages/Crops';
 import Finance from './pages/Finance';
 import Market from './pages/Market';
+import MandiRates from './pages/MandiRates';
 import Profile from './pages/Profile';
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/crops" element={<Crops />} />
         <Route path="/finance" element={<Finance />} />
         <Route path="/market" element={<Market />} />
+        <Route path="/mandi" element={<MandiRates />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

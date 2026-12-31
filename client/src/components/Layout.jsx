@@ -5,6 +5,7 @@ const links = [
   ['/dashboard', '🏠 Dashboard / घर'],
   ['/crops', '🌾 Crops / फसल'],
   ['/finance', '💰 Paisa / पैसा'],
+  ['/mandi', '📊 Mandi Bhav / मंडी भाव'],
   ['/market', '🏪 Mandi / मंडी'],
   ['/profile', '👨‍🌾 My Farm / मेरा खेत']
 ];

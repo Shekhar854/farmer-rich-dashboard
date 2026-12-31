@@ -4,6 +4,8 @@ const validate = require('../middleware/validate');
 const { protect } = require('../middleware/auth');
 const {
   listPrices,
+  livePrices,
+  livePricesSummary,
   createPrice,
   listListings,
   createListing,
@@ -15,6 +17,8 @@ const router = express.Router();
 router.use(protect);
 
 router.get('/prices', listPrices);
+router.get('/live-prices', livePrices);
+router.get('/live-prices/summary', livePricesSummary);
 router.post(
   '/prices',
   [

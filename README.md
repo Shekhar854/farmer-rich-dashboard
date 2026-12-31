@@ -147,6 +147,8 @@ Base URL: `http://localhost:5000/api` · All endpoints except register/login/hea
 | GET / POST | `/transactions` | List (`?type=income\|expense`) / add income-expense |
 | DELETE | `/transactions/:id` | Delete own transaction |
 | GET | `/market/prices?search=gehu` | Mandi prices with search |
+| GET | `/market/live-prices?state=Uttar Pradesh&commodity=&limit=100` | Daily government mandi rates (data.gov.in / Agmarknet), saved to `market_db`; falls back to saved rates |
+| GET | `/market/live-prices/summary?state=Uttar Pradesh` | Per-commodity average modal price + min/max for charting |
 | POST | `/market/prices` | Add a mandi price (manual entry) |
 | GET | `/market/listings` | All active produce listings (`?mine=true` for own) |
 | POST | `/market/listings` | Create sell listing |
@@ -229,7 +231,16 @@ Password: demo123
 
 The demo account comes with a farm, 2 crops, income/expense entries, 10 mandi prices and 1 sell listing, so the dashboard looks alive immediately.
 
-> Seed prices are demo data for development. In production, `market_db` prices would be filled from an official mandi price source/feed on a schedule.
+> Seed prices are demo data for development. Live daily rates are the government
+> **Agmarknet** mandi dataset published on data.gov.in ("Current Daily Price of
+> Various Commodities from Various Markets (Mandi)", Ministry of Agriculture),
+> updated once daily. They work **without any API key** through the free keyless
+> API at `api.dharun.dev` (same Agmarknet data, Government Open Data License -
+> India). Optionally, set a free official key from data.gov.in as
+> `DATA_GOV_API_KEY` in `server/.env` (and in Vercel/Render environment
+> variables) to fetch directly from data.gov.in — never commit the key. Fetched
+> rates are cached for 6 hours and upserted into `market_db`; if both APIs are
+> unreachable, the latest saved rates are returned.
 
 ---
 

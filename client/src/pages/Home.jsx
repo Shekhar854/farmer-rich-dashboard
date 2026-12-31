@@ -38,6 +38,7 @@ const features = [
   },
   {
     title: 'Mandi Bhav',
+    link: '/mandi',
     hindi: 'मंडी भाव',
     text: 'Gehu, dhaan, sarso ke aaj ke mandi bhav dekho, phir sahi samay par sahi daam mein becho.',
     icon: (
@@ -187,6 +188,11 @@ export default function Home() {
                 {feature.title} <span className="muted">· {feature.hindi}</span>
               </h3>
               <p>{feature.text}</p>
+              {feature.link && (
+                <p style={{ marginTop: '.8rem' }}>
+                  <Link to={feature.link}>Aaj ke sarkari rates dekhein →</Link>
+                </p>
+              )}
             </article>
           ))}
         </div>

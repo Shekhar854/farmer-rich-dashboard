@@ -237,3 +237,35 @@ th { color: var(--muted); }
   .home-cta .btn-hero, .home-nav-actions .btn { width: 100%; }
   .home-preview-cards { grid-template-columns: 1fr; }
 }
+
+/* Mandi Bhav (government live rates) */
+.mandi-source { color: var(--muted); font-weight: 700; margin: 1rem 0 0; }
+.mandi-loading { font-size: 1.15rem; font-weight: 700; text-align: center; padding: 1.5rem 0; }
+.mandi-chart { display: grid; gap: .85rem; }
+.mandi-chart-row {
+  display: grid; grid-template-columns: minmax(110px, 180px) 1fr auto;
+  align-items: center; gap: .8rem;
+}
+.mandi-chart-label { font-weight: 800; font-size: 1.02rem; overflow-wrap: anywhere; }
+.mandi-chart-track { background: var(--green-soft); border-radius: 999px; height: 26px; overflow: hidden; }
+.mandi-chart-bar {
+  height: 100%; border-radius: 999px; min-width: 10px;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  transition: width .5s ease;
+}
+.mandi-chart-value { font-size: 1.08rem; color: var(--green-dark); white-space: nowrap; }
+.mandi-chart-note { margin: .4rem 0 0; }
+.mandi-table-wrap { overflow-x: auto; }
+.mandi-table { width: 100%; border-collapse: collapse; font-size: 1.02rem; min-width: 720px; }
+.mandi-table th, .mandi-table td {
+  text-align: left; padding: .8rem .7rem; border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.mandi-table thead th { background: var(--green-soft); color: var(--green-dark); }
+.mandi-table tbody tr:hover { background: #f7fbf7; }
+.mandi-modal { font-weight: 900; color: var(--green-dark); background: #fff8e1; }
+@media (max-width: 640px) {
+  .mandi-chart-row { grid-template-columns: 96px 1fr auto; gap: .55rem; }
+  .mandi-chart-label { font-size: .95rem; }
+  .mandi-chart-value { font-size: .98rem; }
+}

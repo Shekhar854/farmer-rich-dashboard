@@ -29,7 +29,7 @@ export default function Dashboard() {
             {summary.farm?.totalLandAcres || 0} acre zameen
           </p>
         </div>
-        <Link className="btn btn-primary" to="/market">Aaj ke Mandi Bhav →</Link>
+        <Link className="btn btn-primary" to="/mandi">Aaj ke Mandi Bhav →</Link>
       </header>
 
       <section className="cards">
