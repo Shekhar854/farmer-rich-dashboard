@@ -20,7 +20,7 @@ export default function Register() {
     setError('');
     try {
       await register({ ...form, totalLandAcres: Number(form.totalLandAcres || 0) });
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       setError(err.message);
     } finally {

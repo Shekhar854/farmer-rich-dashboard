@@ -2,7 +2,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const links = [
-  ['/', '🏠 Dashboard / घर'],
+  ['/dashboard', '🏠 Dashboard / घर'],
   ['/crops', '🌾 Crops / फसल'],
   ['/finance', '💰 Paisa / पैसा'],
   ['/market', '🏪 Mandi / मंडी'],
@@ -31,7 +31,7 @@ export default function Layout() {
 
         <nav>
           {links.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === '/'} className="nav-link">
+            <NavLink key={to} to={to} end={to === '/dashboard'} className="nav-link">
               {label}
             </NavLink>
           ))}
