@@ -47,7 +47,7 @@ async function seed() {
     MandiPrice.deleteMany({ source: 'Demo seed data' })
   ]);
 
-  // Ramesh kisan's poor-farmer demo data (same as production auto-seed).
+  // Rishi kisan's poor-farmer demo data (same as production auto-seed).
   await ensureDemoData(user, { force: true });
 
   await MandiPrice.insertMany(

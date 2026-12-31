@@ -36,7 +36,7 @@ const login = asyncHandler(async (req, res) => {
   let user = await User.findOne({ phone }).select('+passwordHash');
 
   // The prefilled demo account creates itself on first login, with
-  // Ramesh kisan's demo data, so the live demo always works.
+  // Rishi kisan's demo data, so the live demo always works.
   if (!user && phone === DEMO_PHONE && password === 'demo123') {
     user = await User.create({
       name: DEMO_NAME,

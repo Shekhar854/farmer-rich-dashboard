@@ -229,12 +229,17 @@ Phone:    9876543210
 Password: demo123
 ```
 
-The demo farmer is **Ramesh Yadav**, a poor small farmer with only 2 acre in
-Rampur, Hardoi. His account comes with 4 crops (dhan sold, gehu, sarson,
-aalu), 6 months of small income/expense entries (kul kamai ~₹49,700,
-kharcha ~₹40,000, munafa ~₹9,700) and 3 sell listings, so the dashboard
-looks alive immediately. In production the demo account and its data are
-created automatically on first demo login — no seed run needed there.
+The demo farmer is **Rishi Pratap Singh**, a poor small farmer with only
+2 acre in Rampur, Hardoi. His account comes with 4 crops (dhan sold, gehu,
+sarson, aalu), 6 months of small income/expense entries (kul kamai
+~₹49,700, kharcha ~₹40,000, munafa ~₹9,700) and 3 sell listings, so the
+dashboard looks alive immediately. Five more poor farmers are seeded too —
+Shubh Adit Pandey (9876543211), Samay Gupta (9876543212), Saiyam Sharma
+(9876543213), Pritam Agrahari (9876543214) and Shekhar Thathera
+(9876543215), all with password `demo123` — each with his own farm, crops,
+hisab-kitab and sell listings, so the Market page shows all six farmers
+selling. In production the demo accounts and their data are created
+automatically on first demo login — no seed run needed there.
 
 > Seed prices are demo data for development. Live daily rates are the government
 > **Agmarknet** mandi dataset published on data.gov.in ("Current Daily Price of
