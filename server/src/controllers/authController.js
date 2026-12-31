@@ -4,6 +4,7 @@ const Farm = require('../models/farm/Farm');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { createSessionAndToken, setAuthCookie, clearAuthCookie } = require('../utils/token');
+const { ensureDemoData, DEMO_PHONE, DEMO_NAME } = require('../services/demoSeedService');
 
 const register = asyncHandler(async (req, res) => {
   const { name, phone, email, password, village, district, state, totalLandAcres } = req.body;
@@ -22,6 +23,8 @@ const register = asyncHandler(async (req, res) => {
     totalLandAcres: Number(totalLandAcres || 0)
   });
 
+  await ensureDemoData(user);
+
   const token = await createSessionAndToken(user, req);
   setAuthCookie(res, token);
 
@@ -30,7 +33,17 @@ const register = asyncHandler(async (req, res) => {
 
 const login = asyncHandler(async (req, res) => {
   const { phone, password } = req.body;
-  const user = await User.findOne({ phone }).select('+passwordHash');
+  let user = await User.findOne({ phone }).select('+passwordHash');
+
+  // The prefilled demo account creates itself on first login, with
+  // Ramesh kisan's demo data, so the live demo always works.
+  if (!user && phone === DEMO_PHONE && password === 'demo123') {
+    user = await User.create({
+      name: DEMO_NAME,
+      phone: DEMO_PHONE,
+      passwordHash: await bcrypt.hash(password, 12)
+    });
+  }
 
   if (!user || !(await user.comparePassword(password))) {
     throw new ApiError(401, 'Wrong phone number or password.');
@@ -39,6 +52,8 @@ const login = asyncHandler(async (req, res) => {
 
   user.lastLoginAt = new Date();
   await user.save();
+
+  await ensureDemoData(user);
 
   const token = await createSessionAndToken(user, req);
   setAuthCookie(res, token);

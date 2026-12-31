@@ -222,14 +222,19 @@ npm run dev:server
 npm run dev:client
 ```
 
-### Demo login (after seed)
+### Demo login
 
 ```text
 Phone:    9876543210
 Password: demo123
 ```
 
-The demo account comes with a farm, 2 crops, income/expense entries, 10 mandi prices and 1 sell listing, so the dashboard looks alive immediately.
+The demo farmer is **Ramesh Kumar**, a poor small farmer with only 2 acre in
+Rampur, Hardoi. His account comes with 4 crops (dhan sold, gehu, sarson,
+aalu), 6 months of small income/expense entries (kul kamai ~₹49,700,
+kharcha ~₹40,000, munafa ~₹9,700) and 3 sell listings, so the dashboard
+looks alive immediately. In production the demo account and its data are
+created automatically on first demo login — no seed run needed there.
 
 > Seed prices are demo data for development. Live daily rates are the government
 > **Agmarknet** mandi dataset published on data.gov.in ("Current Daily Price of

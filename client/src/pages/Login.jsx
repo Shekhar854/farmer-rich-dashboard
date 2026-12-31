@@ -56,7 +56,7 @@ export default function Login() {
           </button>
         </form>
 
-        <p className="demo-note">Demo: 9876543210 / demo123 (run seed first)</p>
+        <p className="demo-note">Demo account ready hai — bas Login dabao, Ramesh kisan ka poora data dikhega</p>
         <p>
           Naya account? <Link to="/register">Register karein</Link>
         </p>

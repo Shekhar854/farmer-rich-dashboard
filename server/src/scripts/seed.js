@@ -9,6 +9,7 @@ const Crop = require('../models/farm/Crop');
 const Transaction = require('../models/farm/Transaction');
 const MandiPrice = require('../models/market/MandiPrice');
 const Listing = require('../models/market/Listing');
+const { ensureDemoData } = require('../services/demoSeedService');
 
 const DEMO_PHONE = '9876543210';
 const DEMO_PASSWORD = 'demo123';
@@ -39,20 +40,6 @@ async function seed() {
     });
   }
 
-  const farm = await Farm.findOneAndUpdate(
-    { ownerId: user._id },
-    {
-      farmName: 'Demo Kisan Farm',
-      village: 'Rampur',
-      district: 'Gautam Buddh Nagar',
-      state: 'Uttar Pradesh',
-      totalLandAcres: 5,
-      soilType: 'loamy',
-      irrigationType: 'drip'
-    },
-    { new: true, upsert: true }
-  );
-
   await Promise.all([
     Crop.deleteMany({ ownerId: user._id }),
     Transaction.deleteMany({ ownerId: user._id }),
@@ -60,27 +47,8 @@ async function seed() {
     MandiPrice.deleteMany({ source: 'Demo seed data' })
   ]);
 
-  await Crop.insertMany([
-    {
-      ownerId: user._id, farmId: farm._id, cropName: 'Wheat / गेहूं', season: 'rabi',
-      areaAcres: 3, status: 'growing', expectedYieldQuintal: 55,
-      sowingDate: new Date(), expectedHarvestDate: new Date(Date.now() + 90 * 86400000)
-    },
-    {
-      ownerId: user._id, farmId: farm._id, cropName: 'Mustard / सरसों', season: 'rabi',
-      areaAcres: 2, status: 'ready', expectedYieldQuintal: 18,
-      sowingDate: new Date(Date.now() - 80 * 86400000),
-      expectedHarvestDate: new Date(Date.now() + 10 * 86400000)
-    }
-  ]);
-
-  await Transaction.insertMany([
-    { ownerId: user._id, farmId: farm._id, type: 'expense', category: 'seed', title: 'Wheat seed / गेहूं बीज', amount: 8500, paymentMode: 'upi' },
-    { ownerId: user._id, farmId: farm._id, type: 'expense', category: 'fertilizer', title: 'Fertilizer / खाद', amount: 12000, paymentMode: 'cash' },
-    { ownerId: user._id, farmId: farm._id, type: 'expense', category: 'labour', title: 'Labour / मजदूरी', amount: 9000, paymentMode: 'cash' },
-    { ownerId: user._id, farmId: farm._id, type: 'income', category: 'crop_sale', title: 'Paddy sale / धान बिक्री', amount: 86000, paymentMode: 'bank' },
-    { ownerId: user._id, farmId: farm._id, type: 'income', category: 'subsidy', title: 'PM-KISAN installment', amount: 2000, paymentMode: 'bank' }
-  ]);
+  // Ramesh kisan's poor-farmer demo data (same as production auto-seed).
+  await ensureDemoData(user, { force: true });
 
   await MandiPrice.insertMany(
     prices.map(([commodity, commodityHindi, market, min, max, modal]) => ({
@@ -95,19 +63,6 @@ async function seed() {
       source: 'Demo seed data'
     }))
   );
-
-  await Listing.create({
-    sellerId: user._id,
-    sellerName: user.name,
-    sellerPhone: user.phone,
-    cropName: 'Mustard / सरसों',
-    quantityQuintal: 15,
-    expectedPricePerQuintal: 5500,
-    village: farm.village,
-    district: farm.district,
-    quality: 'good',
-    description: 'Clean and dry mustard, ready for pickup.'
-  });
 
   console.log('Seed complete.');
   console.log(`Demo login -> phone: ${DEMO_PHONE}, password: ${DEMO_PASSWORD}`);
