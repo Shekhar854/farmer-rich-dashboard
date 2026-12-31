@@ -26,20 +26,26 @@ function createConnection(name, uri) {
   return connection;
 }
 
-const authConnection = createConnection(
-  'auth_db',
-  process.env.AUTH_DB_URI || 'mongodb://127.0.0.1:27017/farmer_auth_db'
-);
+// One Atlas cluster can host all three databases: set MONGODB_URI to the
+// cluster connection string and the database name is swapped per connection.
+// Individual AUTH_DB_URI / FARM_DB_URI / MARKET_DB_URI still win when set.
+function uriFor(dbName, specific) {
+  if (specific) return specific;
+  const base = process.env.MONGODB_URI;
+  if (base) {
+    const [beforeQuery, query] = base.split('?');
+    const trimmed = beforeQuery.replace(/\/+$/, '');
+    const withDb = /mongodb(\+srv)?:\/\/[^/]+\/[^/]+$/.test(trimmed)
+      ? trimmed.replace(/\/[^/]+$/, '/' + dbName)
+      : trimmed + '/' + dbName;
+    return query ? withDb + '?' + query : withDb;
+  }
+  return 'mongodb://127.0.0.1:27017/' + dbName;
+}
 
-const farmConnection = createConnection(
-  'farm_db',
-  process.env.FARM_DB_URI || 'mongodb://127.0.0.1:27017/farmer_farm_db'
-);
-
-const marketConnection = createConnection(
-  'market_db',
-  process.env.MARKET_DB_URI || 'mongodb://127.0.0.1:27017/farmer_market_db'
-);
+const authConnection = createConnection('auth_db', uriFor('farmer_auth_db', process.env.AUTH_DB_URI));
+const farmConnection = createConnection('farm_db', uriFor('farmer_farm_db', process.env.FARM_DB_URI));
+const marketConnection = createConnection('market_db', uriFor('farmer_market_db', process.env.MARKET_DB_URI));
 
 async function waitForDatabases() {
   await Promise.all(Object.values(connections).map((connection) => connection.asPromise()));

@@ -1,1 +1,23 @@
-{"description":"MERN stack farmer dashboard with authentication, separate databases, finance tracking, mandi prices and produce listings.","name":"farmer-rich-dashboard","private":true,"scripts":{"build":"npm run build --prefix client","dev:client":"npm run dev --prefix client","dev:server":"npm run dev --prefix server","install:all":"npm install --prefix server && npm install --prefix client","seed":"npm run seed --prefix server"},"version":"1.0.0"}
+{
+  "description": "MERN stack farmer dashboard with authentication, separate databases, finance tracking, mandi prices and produce listings.",
+  "name": "farmer-rich-dashboard",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix client",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "seed": "npm run seed --prefix server"
+  },
+  "version": "1.0.0",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-validator": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.6.0"
+  }
+}
