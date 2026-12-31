@@ -15,7 +15,12 @@ const connections = {};
 
 function createConnection(name, uri) {
   const connection = mongoose.createConnection(uri, {
-    serverSelectionTimeoutMS: 5000
+    // Serverless cold starts + Atlas TLS handshake can take a while;
+    // a short timeout here makes the first query fail in production.
+    serverSelectionTimeoutMS: 30000,
+    connectTimeoutMS: 30000,
+    family: 4,
+    maxPoolSize: 5
   });
 
   connection.on('connected', () => console.log(`MongoDB connected: ${name}`));
