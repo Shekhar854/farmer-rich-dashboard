@@ -229,7 +229,7 @@ Phone:    9876543210
 Password: demo123
 ```
 
-The demo farmer is **Ramesh Kumar**, a poor small farmer with only 2 acre in
+The demo farmer is **Ramesh Yadav**, a poor small farmer with only 2 acre in
 Rampur, Hardoi. His account comes with 4 crops (dhan sold, gehu, sarson,
 aalu), 6 months of small income/expense entries (kul kamai ~₹49,700,
 kharcha ~₹40,000, munafa ~₹9,700) and 3 sell listings, so the dashboard

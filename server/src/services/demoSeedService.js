@@ -6,7 +6,7 @@ const Listing = require('../models/market/Listing');
 /**
  * Demo data for the prefilled demo login (9876543210 / demo123).
  *
- * The demo farmer, Ramesh Kumar, is a poor small farmer with only
+ * The demo farmer, Ramesh Yadav, is a poor small farmer with only
  * 2 acre of land. Every amount is deliberately small and realistic:
  * a season of modest kharcha, one dhan sale, two PM-KISAN kists and a
  * small profit that is slowly growing. The point of the project is to
@@ -18,7 +18,7 @@ const Listing = require('../models/market/Listing');
  */
 
 const DEMO_PHONE = '9876543210';
-const DEMO_NAME = 'Ramesh Kumar';
+const DEMO_NAME = 'Ramesh Yadav';
 
 const d = (date) => new Date(`${date}T09:00:00+05:30`);
 
